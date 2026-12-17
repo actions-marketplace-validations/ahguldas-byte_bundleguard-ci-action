@@ -1,0 +1,58 @@
+name: 'BundleGuard CI — PR Bundle Size & Gzip Budget Blocker'
+description: 'Measure raw & gzip JS/CSS bundle sizes on every PR, comment size tables & block bloat regressions under 1s.'
+author: 'Ahmet Guldas'
+branding:
+  icon: 'package'
+  color: 'orange'
+
+inputs:
+  dist_dir:
+    description: 'Build output directory to measure (default: dist)'
+    required: false
+    default: 'dist'
+  extensions:
+    description: 'Comma-separated file extensions to include (default: .js,.mjs,.cjs,.css,.wasm)'
+    required: false
+    default: '.js,.mjs,.cjs,.css,.wasm'
+  max_gzip_kb:
+    description: 'Maximum allowed total gzipped bundle size in KB (0 = report only)'
+    required: false
+    default: '250'
+  max_raw_kb:
+    description: 'Optional maximum allowed total raw bundle size in KB (0 = unlimited)'
+    required: false
+    default: '0'
+  fail_on_budget:
+    description: 'Fail the check when a bundle budget is exceeded (true/false)'
+    required: false
+    default: 'true'
+  github_token:
+    description: 'Optional GITHUB_TOKEN to post a clean size breakdown table comment on Pull Requests'
+    required: false
+    default: ''
+  license_key:
+    description: 'Optional BundleGuard CI Team Pro ($19/mo Polar.sh) license key for monorepo multi-dir budgets & JSON reports'
+    required: false
+    default: ''
+  extra_dirs:
+    description: 'Pro: Comma-separated additional build directories for monorepo audits'
+    required: false
+    default: ''
+  report_file:
+    description: 'Pro: Output path to write JSON bundle size report'
+    required: false
+    default: ''
+
+outputs:
+  total_raw_kb:
+    description: 'Total raw bundle size in KB'
+  total_gzip_kb:
+    description: 'Total gzipped bundle size in KB'
+  files_count:
+    description: 'Number of bundle assets measured'
+  status:
+    description: 'pass or fail'
+
+runs:
+  using: 'node20'
+  main: 'src/index.js'
