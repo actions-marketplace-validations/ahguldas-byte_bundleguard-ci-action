@@ -21,12 +21,12 @@ async function validatePolarLicense(key) {
     const res = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ key, organization_id: POLAR_ORG_ID }),
+      body: JSON.stringify({ key, organization_id: POLAR_ORG_ID, benefit_id: '488e42fc-7765-4a6c-9d4a-ad0750e72dea' }),
     });
     if (!res.ok) return false;
     const data = await res.json();
     const st = String(data.status || '').toLowerCase();
-    return st === 'granted' || st === 'active' || Boolean(data.id);
+    return st === 'granted';
   } catch (_) {
     return false;
   }

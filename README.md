@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci && npm run build
-      - uses: ahguldas-byte/bundleguard-ci-action@v1.0.0
+      - uses: ahguldas-byte/bundleguard-ci-action@v1.0.1
         with:
           dist_dir: 'dist'
           max_gzip_kb: '200'
